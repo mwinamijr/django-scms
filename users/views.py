@@ -88,6 +88,7 @@ class ParentFilter(FilterSet):
 
 
 class UserListView(generics.ListCreateAPIView):
+    permission_classes = [IsAuthenticated]
     serializer_class = UserSerializer
     filter_backends = [DjangoFilterBackend]
     filterset_class = UserFilter
@@ -135,6 +136,8 @@ class AccountantListView(APIView):
     """
     API View for handling single and listing accountants.
     """
+
+    permission_classes = [IsAuthenticated]
 
     def get(self, request, format=None):
         accountants = Accountant.objects.all()
@@ -192,6 +195,7 @@ class AccountantDetailView(views.APIView):
 
 
 class ParentListView(generics.ListCreateAPIView):
+    permission_classes = [IsAuthenticated]
     queryset = Parent.objects.all()
     serializer_class = ParentSerializer
     filter_backends = [DjangoFilterBackend]
@@ -248,6 +252,7 @@ class ParentDetailView(views.APIView):
 
 # Teacher Views
 class TeacherListView(generics.ListCreateAPIView):
+    permission_classes = [IsAuthenticated]
     queryset = Teacher.objects.all()
     serializer_class = TeacherSerializer
     filter_backends = [DjangoFilterBackend]
@@ -306,6 +311,8 @@ class BulkUploadTeachersView(APIView):
     """
     API View to handle bulk uploading of teachers from an Excel file.
     """
+
+    permission_classes = [IsAuthenticated]
 
     parser_classes = (MultiPartParser, FormParser)
 
